@@ -1,0 +1,9 @@
+third_party/
+models/
+cache/
+.venv/
+__pycache__/
+results/*
+!results/look.*
+!results/walk_jump_tired.html
+!results/walk_jump_tired.gif

@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Kimodo test</title>
+<style>body{margin:0;background:#16191d;color:#e8e6e1;font:15px system-ui}header{padding:14px 18px}h1{font-size:18px;margin:0 0 4px}p{margin:0;color:#a9adb3}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:10px;padding:0 14px 14px}figure{margin:0;background:#1f242a;border-radius:8px;overflow:hidden}figcaption{padding:10px 12px;min-height:38px}canvas{width:100%;display:block;cursor:grab}
+input{width:260px}label{margin-right:18px}</style>
+<header><h1>Kimodo without Llama</h1><p>Drag a picture to turn it. <label>Speed <input id="speed" type="range" min="0" max="2" step="0.1" value="1"></label></p></header><main id="all"></main>
+<script>
+const data=/*DATA*/null, views=[];
+for(const clip of data.clips){const f=document.createElement('figure'),c=document.createElement('canvas'),t=document.createElement('figcaption');c.width=900;c.height=620;t.textContent=clip.title;f.append(c,t);all.append(f);
+ const v={clip,c,yaw:0.7};c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);v.x=e.clientX};c.onpointermove=e=>{if(v.x!==undefined){v.yaw+=(e.clientX-v.x)*0.01;v.x=e.clientX}};c.onpointerup=()=>v.x=undefined;views.push(v)}
+let time=0,last=0;
+function draw(now){time+=(now-last)/1000*speed.value;last=now;window.shown=time;
+ for(const v of views){const g=v.c.getContext('2d'),J=v.clip.joints,k=Math.floor(time*30)%J.length,P=J[k],h=P[0],s=Math.sin(v.yaw),o=Math.cos(v.yaw);g.clearRect(0,0,900,620);
+  const at=(x,y,z)=>{x-=h[0];z-=h[2];const a=x*o-z*s,b=x*s+z*o,w=5/(5-b);return[450+a*w*250,540-(y+0.12*-b)*w*250]};
+  g.strokeStyle='#39414a';g.lineWidth=1.5;for(let i=-4;i<=4;i++){const X=Math.round(h[0]*2)/2+i*0.5,Z=Math.round(h[2]*2)/2+i*0.5;for(const [a,b] of [[at(X,0,h[2]-2),at(X,0,h[2]+2)],[at(h[0]-2,0,Z),at(h[0]+2,0,Z)]]){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}}
+  g.lineCap='round';v.clip.parents.forEach((p,i)=>{if(p<0)return;const A=P[p],B=P[i];g.strokeStyle=v.clip.title.startsWith('NVIDIA')?'#8fb7c9':'#f0a24b';g.lineWidth=Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])<0.07?3:11;g.beginPath();g.moveTo(...at(...A));g.lineTo(...at(...B));g.stroke()});
+  g.fillStyle='#a9adb3';g.font='22px system-ui';g.fillText((k/30).toFixed(1)+' s',16,30)}
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script></html>

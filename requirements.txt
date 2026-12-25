@@ -1,0 +1,14 @@
+# Versions this repository was tested with. PyTorch is installed by install.ps1.
+numpy==2.5.5
+scipy==1.18.1
+einops==0.8.2
+omegaconf==2.3.1
+hydra-core==1.3.8
+pydantic==2.14.4
+tqdm==4.70.2
+safetensors==0.8.0
+huggingface-hub==1.33.0
+transformers==5.1.0
+peft==0.22.0
+gradio-client==2.7.2
+pillow==13.0.0
